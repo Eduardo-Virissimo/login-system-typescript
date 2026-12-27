@@ -1,0 +1,38 @@
+{
+  "name": "login-system-typescript",
+  "version": "1.0.0",
+  "description": "Sistema de login em TypeScript, PostgreSQL e JWT, sem framework no front",
+  "private": "true",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev:server": "tsx watch src/server/main.ts",
+    "dev:web": "vite",
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down",
+    "db:migrate": "tsx src/server/database/run-migrations.ts",
+    "test": "node --import tsx --test \"tests/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build",
+    "start": "node --env-file-if-exists=.env --import tsx src/server/main.ts"
+  },
+  "dependencies": {
+    "@fontsource/geist-mono": "^6.0.0",
+    "@fontsource/geist-sans": "^6.0.0",
+    "@fontsource/instrument-serif": "^6.0.0",
+    "express": "^5.3.0",
+    "jose": "^6.3.1",
+    "pg": "^8.23.1",
+    "tsx": "^4.23.16",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
